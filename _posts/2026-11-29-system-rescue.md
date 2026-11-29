@@ -14,16 +14,18 @@ Some quick background on my homelab:
 It's a small "Think Center" box that I bought used off ebay earlier this year. 
 
 I host an ai coding agent on it that I connect to from my phone, over cloudflare tunnel
-(note to self - add a link to 'warehouse')
+([Warehouse](https://david-wolgemuth.github.io/memory-warehouse/))
 
-I was vibing a game in the evening (again - add link), but in the morning I couldn't connect.  Turned it off and back on... still no connections, and I couldn't even find it at all on my local network.
+I was vibing [a game](https://david-wolgemuth.github.io/latch/) in the evening, but in the morning I couldn't connect.  Turned it off and back on... still no connections, and I couldn't even find it at all on my local network.
 
 Time to dig out the the monitor and keyboard I pull out when I need to do something I can't do via SSH...
 
-<pre><code>Error reading block 18876550...
-The root filesystem on <del>/dev/nvme0nn1p2</del> <span class="correction">/dev/nvme0n1p2</span> requires a manual fsck
+```
+Error reading block 18876550...
+The root filesystem on /dev/nvme0n1p2 requires a manual fsck
 BusyBox v1.37.0 Debian
-<del>(inittramfs)</del> <span class="correction">(initramfs)</span></code></pre>
+(initramfs)
+```
 
 <figure class="rescue-photo">
   <a href="{{ '/assets/images/system-rescue/nvme-boot-error.jpg' | relative_url }}"><img src="{{ '/assets/images/system-rescue/nvme-boot-error.jpg' | relative_url }}" width="1440" height="1084" loading="lazy" decoding="async" alt="The boot console reports repeated NVMe medium errors before dropping to the initramfs shell."></a>
@@ -42,15 +44,7 @@ Looked into it, and as I suspected, this means the drive got corrupted
   </div>
 </details>
 
-<div style="">
-  
-_aside - this is a good time to talk about AI.  this whole process I was taking photos of screen and sending to a chatbot. which is great because that means everything here was captured!
-
-but, both at work and here in my blog i've been struggling through the how to get "the best of AI" without losing my own voice, flawed though it may be...  
-
-a comprimise here is to add in `<details class="ai-generated">` sections that can provide details about this, and be a layer on top, rather than restructure completely.
-
-</div>
+<aside class="rescue-author-aside" aria-label="Author aside"><p><strong>aside</strong> - this is a good time to talk about AI.  this whole process I was taking photos of screen and sending to a chatbot. which is great because that means everything here was captured!</p><p>but, both at work and here in my blog i've been struggling through the how to get "the best of AI" without losing my own voice, flawed though it may be...</p><p>a comprimise here is to add in <code>&lt;details class="ai-generated"&gt;</code> sections that can provide details about this, and be a layer on top, rather than restructure completely.</p></aside>
 
 I still had debian on a bootable thumbdrive, figured I'd give it a try to connect to the other drive,
 Went through the good ol' "press f12 to enter boot menu", then "execute a shell" ("boot" rather than install)
@@ -88,7 +82,7 @@ I guess the warning message i glossed over when booting about not being able to 
 </details>
 
 My chatbot suggested rather than the base debian, use a specific distro purpose built for this:
-https://www.system-rescue.org/
+[https://www.system-rescue.org/](https://www.system-rescue.org/)
 
 Plain html styling and a penguin? looks good to me.
 
@@ -169,7 +163,7 @@ So I enabled SSH, and took my laptop to the couch.
 </details>
 
 and coding agent's theory is that due to difference in formats. (ext4 v exfat , iirc?)
-<del>small files on one drive only take 4KB minimum space, whereas each small file on expansion takes minimum 128KB.</del> <span class="correction">A 4 KiB ext4 block versus a 128 KiB exFAT cluster illustrates how the same small files could take much more space. The Expansion’s exact cluster size wasn’t measured in the rescue notes.</span>
+a tiny file might take up 4KB on ext4 and 128KB on exfat.
 
 <details class="ai-generated rescue-callout">
   <summary><span class="rescue-ai-label"><span aria-hidden="true">🤖</span> AI field notes</span><span>How a tiny file can take up 32 times the disk space</span></summary>
@@ -183,7 +177,7 @@ Node modules, Venvs, Docker image caches -- all blew up
 
 rm-ed those from the expansion, and re rsynced, this time excluding those.
 
-Can now breath easy - <del>all backed up.</del> <span class="correction">the home-directory rescue was finished, with eight files rsync couldn’t update.</span>
+Can now breath easy - all backed up.
 
 <details class="ai-generated rescue-callout">
   <summary><span class="rescue-ai-label"><span aria-hidden="true">🤖</span> AI field notes</span><span>What the second rsync pass got off the drive</span></summary>
@@ -210,9 +204,9 @@ Buying a new SSD would be $100 or so.  Not that big of a deal, but I'm cheap, li
 
 I purchased the original used, because this is strictly for hobby and learning.  So I am wondering, can I "repair" the SSD.
 
-If I wipe it, and run <del><code>fcsk</code></del> <span class="correction"><code>fsck</code></span> on it, <del>I could continue using this.</del> <span class="correction">I could check a filesystem, but that wouldn’t restore the SSD’s endurance.</span>  I wanted to see the health of it.
+If I wipe it, and run `fsck` on it, could I keep using it?  I wanted to see the health of it.
 
-At this point my coding agent is doing all the work - so I don't remember the exact cmd it ran, but it determined that this drive had already gone <del>130% its "expected life"</del> <span class="correction">through 135% of its estimated endurance</span>.
+At this point my coding agent is doing all the work - so I don't remember the exact cmd it ran, but it determined that this drive had already used up 135% of its estimated write life.
 I was a little shocked - as it is only 3 years old - the prev owner must have been using it hard I guess
 
 <details class="ai-generated rescue-callout">
@@ -225,7 +219,7 @@ I was a little shocked - as it is only 3 years old - the prev owner must have be
 </details>
 
 Still determined to be cheap,
-I've had another <del>HHD</del> <span class="correction">HDD</span> for over a decade, and there's a free SATA slot!
+I've had another HDD for over a decade, and there's a free SATA slot!
 
 Since it's an old drive, 
 
@@ -306,6 +300,25 @@ And that is where I leave you for now.
     background-color: #eae4fa;
   }
 
+  .rescue-author-aside {
+    margin: 1.4rem 0;
+    padding: .9rem 1rem;
+    border-inline-start: .25rem solid #ae783b;
+    border-radius: .35rem;
+    background-color: #fff5e6;
+    color: #3f2e1d;
+  }
+
+  .rescue-author-aside > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rescue-author-aside code {
+    color: inherit;
+    background-color: #f1dfc6;
+    overflow-wrap: anywhere;
+  }
+
   .rescue-photo {
     margin: 1.4rem 0;
   }
@@ -322,21 +335,17 @@ And that is where I leave you for now.
     font-size: .9em;
   }
 
-  .post-content .correction {
-    padding: .06em .25em;
-    border-radius: .2em;
-    color: #493383;
-    background-color: #f0eaff;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-
-  .post-content .correction code {
-    color: inherit;
-    background: transparent;
-  }
-
   @media (prefers-color-scheme: dark) {
+    .rescue-author-aside {
+      border-color: #d3a065;
+      background-color: #30261e;
+      color: #f8ead8;
+    }
+
+    .rescue-author-aside code {
+      background-color: #4a3728;
+    }
+
     .rescue-callout {
       border-color: #7a6da9;
       background-color: #292338;
@@ -353,8 +362,7 @@ And that is where I leave you for now.
     }
 
     .rescue-callout-body code,
-    .rescue-callout-body pre,
-    .post-content .correction {
+    .rescue-callout-body pre {
       color: #f5efff;
       background-color: #413458;
     }
